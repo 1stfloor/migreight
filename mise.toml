@@ -1,2 +1,15 @@
 [tools]
+act = "latest"
 go = "latest"
+
+[tasks.test]
+description = "Run tests"
+run = "go test ./..."
+
+[tasks.ci]
+description = "Run GitHub workflow locally via act"
+run = "act push --job test"
+
+[tasks."ci:quiet"]
+description = "Run GitHub workflow locally via act (quiet)"
+run = "act push --job test --quiet"
